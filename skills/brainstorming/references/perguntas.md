@@ -1,6 +1,6 @@
 # Banco de perguntas
 
-Perguntas que costumam eliminar direções, por tipo de problema. Escolher **uma** por vez, a que mais corta caminhos. Se a resposta já está na conversa ou na memória, não perguntar.
+Perguntas que costumam eliminar direções, por tipo de problema. Escolher as que mais cortam caminhos; as que dependem de outra resposta ficam para a rodada seguinte. Se a resposta já está na conversa ou na memória, não perguntar.
 
 Regra geral: perguntar sobre **o problema e as restrições**, nunca sobre a solução ("prefere React ou Vue?" é pergunta de solução; "quem vai manter isso depois de você?" é de problema).
 

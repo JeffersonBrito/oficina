@@ -18,7 +18,7 @@ Exceções só com aval explícito do usuário: protótipo descartável, código
 ## Fluxo
 
 0. **Preparar.** Descobrir o comando que roda um teste só e o que roda a suíte (`references/stacks/<stack>.md` se não souber). Ler dois testes existentes e seguir o padrão. Rodar a suíte: se já está vermelha, parar e reportar. Sem suíte, criar a mínima.
-1. **Lista de testes**, em texto, um comportamento por linha, antes do primeiro teste. Fonte: critérios de aceite; sem task, os requisitos mais as bordas (vazio, nulo, duplicado, sem permissão, limite). Ordem: caminho feliz mais fino ponta a ponta, depois bordas, depois erros. Mostrar a lista e só então começar.
+1. **Pontos de teste e lista.** Primeiro, em que interface pública os testes observam o comportamento (rota, função pública, comando, tela), cada uma com uma linha do que pega e do que deixa passar; nunca métodos internos. A task já fixa os pontos: seguir. Não fixa e há mais de uma escolha razoável: confirmar com o usuário antes do primeiro teste. Depois a **lista de testes**, em texto, um comportamento por linha. Fonte: critérios de aceite; sem task, os requisitos mais as bordas (vazio, nulo, duplicado, sem permissão, limite). Ordem: caminho feliz mais fino ponta a ponta, depois bordas, depois erros. Mostrar a lista e só então começar.
 2. **Ciclo, um item por vez.**
    - **RED:** um teste, nome que descreve o comportamento (`retorna_409_quando_email_ja_existe`). Rodar só ele e confirmar que falhou **pelo motivo certo**: asserção que não bateu ou função que não existe. Erro de sintaxe, import ou fixture é teste quebrado, não RED. Colar a linha da falha. Passou de primeira? Suspeito: ou o comportamento já existia (item sai da lista) ou o teste não testa nada (reescrever).
    - **GREEN:** o mínimo que passa esse teste; nada para o próximo item. Hard-code vale se o próximo teste força a generalização. Rodar o teste e a suíte inteira.
@@ -34,6 +34,7 @@ Antes de fechar um item: **se eu quebrar a implementação de propósito, este t
 | Sinal de teste desonesto | Troca por |
 |--------------------------|-----------|
 | `assert result` / `toBeTruthy()` | asserção do valor exato |
+| valor esperado calculado do mesmo jeito que o código (`== preco * 0.9`) | valor literal de fonte independente: exemplo resolvido, spec, caso real |
 | asserção sobre o mock (`mock.called`) | asserção sobre o resultado observável |
 | snapshot sem ler | asserção explícita do que importa |
 | teste que replica a implementação | testar pela interface pública |

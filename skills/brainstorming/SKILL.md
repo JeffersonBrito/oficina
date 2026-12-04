@@ -13,7 +13,7 @@ Regra central: separar o problema da solução que veio junto, e olhar pelo meno
 
 1. **Separar problema de solução.** Uma frase cada: o **problema** (o que dói, sem dizer como), a **solução que veio junto** (vira uma direção, nunca a única), e **por que agora**. Se o problema não sai sem a solução, falta a pergunta do passo 3.
 2. **Aterrar** (até uns 2 minutos): conversa, arquivos, memória, repositório se envolver código, o que já foi tentado. Anotar restrições reais: prazo, orçamento, o que não muda, quem decide.
-3. **Perguntar, uma por vez, no máximo 5**, só se a resposta elimina uma direção; senão assumir e registrar. Preferir opções (AskUserQuestion). Ordem que funciona: para quem → o que é "resolvido" → o que não pode mudar → tempo e dinheiro → o que já foi tentado. Banco em `references/perguntas.md`. Parar assim que der para propor direções. Sessão autônoma: assumir e registrar.
+3. **Perguntar em rodadas, no máximo 5 perguntas no total**, só as que eliminam uma direção; o resto assumir e registrar. Cada rodada leva todas as perguntas que já dá para fazer: as que não dependem de uma resposta ainda pendente ficam para depois. Numeradas, cada uma com a **resposta recomendada**, escritas para que "sim" aceite a recomendação. Preferir opções (AskUserQuestion). Fato do ambiente (código, arquivo, dado) não se pergunta: buscar, e só as perguntas que dependem dele esperam a busca. Ordem que funciona: para quem → o que é "resolvido" → o que não pode mudar → tempo e dinheiro → o que já foi tentado. Banco em `references/perguntas.md`. Parar assim que der para propor direções. Sessão autônoma: assumir e registrar.
 4. **Divergir em 3 a 5 direções** materialmente diferentes. Teste: virariam tasks diferentes no `/lapidar`? Sempre incluir a **óbvia**, a **mínima** (menor esforço que resolve hoje, ou "não fazer nada") e uma que **muda o ângulo** (quem, quando ou onde, em vez do como). Prós e contras são fatos, não adjetivos: "exige Redis, que o projeto não tem". Com 4 ou mais, tabela direções × (esforço, risco, reversível, resolve inteiro) antes da recomendação.
 5. **Convergir.** Uma recomendação, o motivo em uma frase, e a condição em que outra venceria. Depois a única pergunta que trava: qual direção (AskUserQuestion com as direções). Mistura de duas vira uma direção combinada, escrita antes de seguir.
 6. **Entregar** o resumo abaixo em bloco ```markdown; a última linha é o comando `/lapidar` pronto. Sem flag, parar aí. Com `--lapidar`, invocar `lapidar` com essa linha.
@@ -72,7 +72,8 @@ Regra central: separar o problema da solução que veio junto, e olhar pelo meno
 |-----------|-----------|
 | "O usuário já disse o que quer" | Disse a solução. Escrever o problema; a dele é a direção A. |
 | "Só existe um jeito" | Achar o mínimo e o que muda o ângulo. Sempre existem. |
-| "Pergunto tudo de uma vez" | A primeira resposta mata metade das perguntas. Uma por vez. |
+| "Pergunto uma, espero, pergunto outra" | Pergunta que não depende de outra vai na mesma rodada. |
+| "Pergunto tudo de uma vez" | Pergunta que depende de resposta pendente fica para a rodada seguinte. |
 | "Já sei, vou direto à recomendação" | Sem direções é opinião. Três, depois recomendar. |
 
 ## Não faz

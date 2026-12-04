@@ -11,13 +11,13 @@ Regra central: bug é uma crença errada sobre o que o código faz. Uma mudança
 
 ## Fluxo
 
-0. **Congelar o sintoma.** Evidência literal colada, nunca resumida: erro inteiro, stack trace, valor obtido vs esperado. Desde quando e o que mudou (`git log`, deploy, dependência, dado). Onde reproduz e onde não: a diferença é a primeira pista. Ler a mensagem de erro inteira; metade dos bugs está nela.
-1. **Reproduzir** toda vez, com um comando ou passos. Intermitente: rodar em loop e medir a taxa; flaky é bug. Não reproduz: a task vira "obter reprodução", sem hipótese antes. Reproduziu e é código: escrever o teste que reproduz; ele é a regressão do `/tdd`.
-2. **Localizar** cortando o espaço pela metade: no **tempo** (`git bisect`), no **caminho** (estado no meio: certo → bug adiante, errado → atrás), nos **dados** (menor input que ainda reproduz). Técnicas em `references/tecnicas.md`.
-3. **Hipóteses**, no máximo 3, da mais provável para a menos, cada uma com "**se for isso, então** <previsão observável>" e como descartar, o mais barato primeiro. Uma por vez; registrar o resultado. Três descartadas: parar e listar as certezas não conferidas (ambiente, dado, versão, "o framework está certo"); uma está errada. Voltar ao 2 com ela.
+0. **Congelar o sintoma.** Evidência literal colada, nunca resumida: erro inteiro, stack trace, valor obtido vs esperado. Desde quando e o que mudou (`git log`, deploy, dependência, dado). Onde reproduz e onde não: a diferença é a primeira pista. Ler a mensagem de erro inteira; metade dos bugs está nela. Segredo em saída colada vira `<REDACTED>`.
+1. **Montar o ciclo de reprodução.** É o passo que mais vale: com ele o resto é mecânico. Um comando só, já rodado e com a saída colada, que fica vermelho **neste** bug: mostra o sintoma exato que o usuário viu, dá o mesmo veredito toda vez, roda em segundos e sem pessoa no meio. Formas, da mais barata: teste, `curl`, CLI com input fixo, script de navegador, replay de payload real, `git bisect run` (lista em `references/tecnicas.md`). Intermitente: rodar em loop até a taxa de reprodução permitir depurar; flaky é bug com taxa. Sem comando assim, não existe hipótese: dizer o que foi tentado e pedir acesso, artefato ou permissão para instrumentar.
+2. **Reduzir e localizar.** Cortar input, passos, configuração e dado um de cada vez, rodando o ciclo depois de cada corte, até sobrar só o que, retirado, deixa o ciclo verde. Depois cortar o espaço pela metade: no **tempo** (`git bisect`), no **caminho** (estado no meio: certo → bug adiante, errado → atrás), nos **dados**.
+3. **Hipóteses**, no máximo 3, da mais provável para a menos, cada uma com "**se for isso, então** <previsão observável>" e como descartar, o mais barato primeiro. Mostrar a lista ao usuário antes de testar (ele pode reordenar com o que sabe), sem esperar se ele não responder. Uma por vez; uma mudança por vez; registrar o resultado. Log de depuração leva um prefixo único (`[DEBUG-a4f2]`), para sair com um `grep` no fim. Três descartadas: parar e listar as certezas não conferidas (ambiente, dado, versão, "o framework está certo"); uma está errada. Voltar ao 2 com ela.
 4. **Causa raiz** em uma frase: "acontece porque X, que faz Y, e Z não trata". Com "acho", "provavelmente" ou "deve ser", voltar ao 3. Mais uma frase: **por que não foi pego antes** (faltava teste? caso não previsto?).
-5. **Corrigir pelo `/tdd`**: teste de reprodução falhando → correção mínima na causa → suíte verde. `try/except`, `retry`, `sleep`, `if not None` sem causa por trás é sintoma escondido. Desfazer prints e tentativas: o diff final tem só correção e teste.
-6. **Fechar.** Rodar o cenário original, não só o teste. Procurar **irmãos** (`grep` pelo padrão da causa): corrigir junto se é o mesmo bug, registrar se é outra task. Relatório abaixo, entregue ao `/conferir`.
+5. **Corrigir pelo `/tdd`**: o caso reduzido vira teste de reprodução falhando → correção mínima na causa → suíte verde. O teste precisa passar pelo mesmo caminho em que o bug acontece; se nenhum ponto testável alcança esse caminho, isso é um achado, registrado no relatório. `try/except`, `retry`, `sleep`, `if not None` sem causa por trás é sintoma escondido. `grep` pelo prefixo `[DEBUG-` e desfazer tentativas: o diff final tem só correção e teste.
+6. **Fechar.** Rodar o ciclo do passo 1 no cenário original, não só o teste. Procurar **irmãos** (`grep` pelo padrão da causa): corrigir junto se é o mesmo bug, registrar se é outra task. Relatório abaixo, entregue ao `/conferir`.
 
 ## Relatório
 
@@ -25,7 +25,8 @@ Regra central: bug é uma crença errada sobre o que o código faz. Uma mudança
 ## Depuração: <sintoma>
 
 **Sintoma:** <evidência literal em uma linha>
-**Reprodução:** `<comando>` → <o que aparece>
+**Ciclo de reprodução:** `<comando>` → <o que aparece> · <tempo por execução>
+**Caso reduzido:** <o mínimo que ainda reproduz>
 **Localizado em:** <arquivo:função ou etapa>, por <bissecção no tempo/caminho/dados>
 
 | Hipótese | Se for isso, então | Resultado |
@@ -43,6 +44,7 @@ Regra central: bug é uma crença errada sobre o que o código faz. Uma mudança
 
 | Pensamento | Realidade |
 |-----------|-----------|
+| "Vou ler o código até entender" | Sem ciclo vermelho, é teoria. Montar o comando primeiro. |
 | "Vou mudar X e ver" | Sem previsão não é experimento. |
 | "Coloco um try/except e segue" | O erro reaparece em outro lugar, sem stack trace. |
 | "Deve ser cache / rede / o framework" | O framework raramente está errado. Provar. |
@@ -57,5 +59,5 @@ Não corrige sem causa raiz. Não escreve a task (`/lapidar corrigir`). Não sub
 
 | Arquivo | Quando ler |
 |---------|-----------|
-| `references/tecnicas.md` | No passo 2 |
+| `references/tecnicas.md` | Nos passos 1 e 2 |
 | `references/exemplos.md` | Só em dúvida sobre hipóteses com previsão |

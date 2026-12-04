@@ -97,7 +97,7 @@ Ligar, depois e-mail. Ligação de 5 minutos hoje para avisar e ouvir; e-mail em
 - **Solução que veio junto:** chatbot.
 - **Por que agora:** a pessoa que responde vai sair de férias.
 
-### Perguntas feitas (três, uma por vez)
+### Perguntas feitas (três, numa rodada só, porque nenhuma dependia de outra)
 
 1. "Que tipo de dúvida é a mais comum?" → "Onde fica tal função e como interpretar tal campo. Quase nunca é bug."
 2. "Quantas dúvidas por dia?" → "Umas 10, de 6 analistas."

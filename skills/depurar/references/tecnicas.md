@@ -1,5 +1,23 @@
 # Técnicas de localização
 
+## Formas de montar o ciclo de reprodução
+
+Da mais barata para a mais cara. Parar na primeira que fica vermelha neste bug.
+
+1. **Teste** no ponto que alcança o bug: unitário, integração ou ponta a ponta.
+2. **`curl` ou script HTTP** contra o servidor de desenvolvimento.
+3. **CLI com input fixo**, comparando a saída com uma versão sabidamente boa.
+4. **Script de navegador** (Playwright) que dirige a tela e confere DOM, console ou rede.
+5. **Replay de um payload real**: salvar a requisição, evento ou log em arquivo e passar pelo código isolado.
+6. **Harness descartável**: só o pedaço do sistema que chega ao bug, com o resto falso.
+7. **Loop com inputs aleatórios** quando o erro é "às vezes sai errado": mil entradas, procurar o padrão da falha.
+8. **`git bisect run`** quando o bug apareceu entre dois estados conhecidos.
+9. **Diferencial**: o mesmo input na versão velha e na nova (ou em duas configurações), comparando as saídas.
+
+Depois de ter um ciclo, apertar: mais rápido (pular setup sem relação), mais preciso (afirmar o sintoma, não "não quebrou"), mais determinístico (relógio fixo, seed fixa, sem rede).
+
+Regressão de desempenho: medir antes (tempo, profiler, plano de query) e bissectar; log costuma enganar.
+
 ## Bissecção no tempo
 
 ```bash

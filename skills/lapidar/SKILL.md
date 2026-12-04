@@ -1,6 +1,6 @@
 ---
 name: lapidar
-description: Transforma um pedido curto em uma task estruturada (contexto, objetivo, escopo, critérios de aceite, premissas), para qualquer domínio. Use quando invocarem /lapidar ou pedirem para estruturar, detalhar ou expandir um pedido, prompt ou tarefa.
+description: Transforma um pedido curto em uma task estruturada (contexto, objetivo, escopo, critérios de aceite, premissas), para qualquer domínio. Use quando invocarem /lapidar, pedirem para estruturar ou detalhar um pedido, ou quando a task vai para outra sessão, subagente, issue ou pessoa.
 ---
 
 # Lapidar
